@@ -136,6 +136,30 @@ function regLink(r){
   return 'https://claude.ai/artifact/KMPSU6z8EPNwnQFyMDVayi?' + params;
 }
 
+// A diferencia de regLink (que guarda/actualiza UN viaje reservado), cada
+// cotización es su propio evento: se genera un id nuevo cada vez, aunque
+// sea el mismo cliente/destino, para que quede un historial completo de
+// lo que se ha cotizado (se confirme o no como viaje).
+function quoteLink(r){
+  var id = 'q' + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+  var params = [
+    'modo=cotizacion',
+    'id=' + encodeURIComponent(id),
+    'cliente=' + encodeURIComponent(state.cliente||''),
+    'destino=' + encodeURIComponent(state.destino||''),
+    'fecha=' + encodeURIComponent(state.fecha||''),
+    'precio=' + encodeURIComponent(r.precioRedondeado),
+    'costoTotal=' + encodeURIComponent(Math.round(r.costoTotal)),
+    'margen=' + encodeURIComponent(num(state.margen, 0)),
+    'ajuste=' + encodeURIComponent(r.ajustePercibido || 0),
+    'km=' + encodeURIComponent(r.distanciaTotal.toFixed(1)),
+    'horasManejo=' + encodeURIComponent(r.tiempoManejoHoras.toFixed(1)),
+    'horasEspera=' + encodeURIComponent(num(state.horasEspera, 0)),
+    'pasajeros=' + encodeURIComponent(r.pasajeros)
+  ].join('&');
+  return 'https://claude.ai/artifact/KMPSU6z8EPNwnQFyMDVayi?' + params;
+}
+
 function loadDefaults(){
   try{
     var saved = localStorage.getItem('cotizadorMayabDefaults');
@@ -314,9 +338,10 @@ function render(){
           (r.ajustePercibido?('<div><span>Ajuste zona/cliente ('+r.ajustePercibido+'%)</span><strong>'+money(r.precioAjustado-r.precioConMargen)+'</strong></div>'):'')+
         '</div>'+
         '<div class="action-row">'+
-          '<button type="button" class="action-btn reg" data-action="confirmReserva" data-cal="'+encAttr(gcalLink(r))+'" data-reg="'+encAttr(regLink(r))+'" style="border:none;width:100%;cursor:pointer">✅ Confirmar reserva (agenda + registra)</button>'+
+          '<button type="button" class="action-btn cal" data-action="registrarCotizacion" data-quote="'+encAttr(quoteLink(r))+'" style="border:1px solid rgba(255,255,255,0.4);cursor:pointer">📝 Registrar cotización</button>'+
+          '<button type="button" class="action-btn reg" data-action="confirmReserva" data-cal="'+encAttr(gcalLink(r))+'" data-reg="'+encAttr(regLink(r))+'" style="border:none;cursor:pointer">✅ Confirmar reserva (agenda + registra)</button>'+
         '</div>'+
-        '<div class="hint" style="margin-top:8px;color:rgba(255,255,255,0.75)">Un clic hace las dos cosas: abre el evento en tu Google Calendar (para que te llegue el recordatorio) y guarda el viaje como "reservado" en tu registro.</div>'+
+        '<div class="hint" style="margin-top:8px;color:rgba(255,255,255,0.75)">"Registrar cotización" guarda esta cotización en tu historial aunque todavía no se confirme como viaje — abre tu registro en una pestaña aparte sin perder lo que llevas aquí. "Confirmar reserva" hace dos cosas: abre el evento en tu Google Calendar y guarda el viaje como "reservado".</div>'+
       '</div>'+
 
       '<p class="footer-note">Mismo modelo que tarifario_destinos_mayab.xlsx: gasolina real + casetas + $/hora de manejo y espera + seguro/mantenimiento/depreciación + margen + ajuste por zona/cliente, redondeado a $50. El costeo (con seguro+mant.+deprec. incluidos, desde el 29-nov-2026) es tu piso real — el ajuste es cuánto más puedes pedir cuando el valor percibido lo justifica.</p>'+
@@ -357,6 +382,10 @@ function attachListeners(){
   });
   var advBtn = root.querySelector('[data-action="toggleAdv"]');
   if (advBtn) advBtn.addEventListener('click', function(){ state.advOpen = !state.advOpen; render(); });
+  var quoteBtn = root.querySelector('[data-action="registrarCotizacion"]');
+  if (quoteBtn) quoteBtn.addEventListener('click', function(){
+    window.open(quoteBtn.getAttribute('data-quote'), '_blank');
+  });
   var confirmBtn = root.querySelector('[data-action="confirmReserva"]');
   if (confirmBtn) confirmBtn.addEventListener('click', function(){
     var calUrl = confirmBtn.getAttribute('data-cal');
