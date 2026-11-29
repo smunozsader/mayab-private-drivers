@@ -77,6 +77,7 @@ var state = {
   precioGas: 1.40,
   tarifaManejo: 300,
   tarifaEspera: 150,
+  tarifaFija: 73.50,
   margen: 30,
   ajustePercibido: 0
 };
@@ -140,7 +141,7 @@ function loadDefaults(){
     var saved = localStorage.getItem('cotizadorMayabDefaults');
     if (saved){
       var d = JSON.parse(saved);
-      ['precioGas','tarifaManejo','tarifaEspera','margen'].forEach(function(k){
+      ['precioGas','tarifaManejo','tarifaEspera','tarifaFija','margen'].forEach(function(k){
         if (typeof d[k] === 'number') state[k] = d[k];
       });
     }
@@ -150,7 +151,7 @@ function saveDefaults(){
   try{
     localStorage.setItem('cotizadorMayabDefaults', JSON.stringify({
       precioGas: state.precioGas, tarifaManejo: state.tarifaManejo,
-      tarifaEspera: state.tarifaEspera, margen: state.margen
+      tarifaEspera: state.tarifaEspera, tarifaFija: state.tarifaFija, margen: state.margen
     }));
   }catch(e){}
 }
@@ -179,8 +180,9 @@ function calcular(){
   var costoCasetas = casetaIda + casetaVuelta;
   var costoManejo = tiempoManejoHoras * num(state.tarifaManejo, 0);
   var costoEspera = horasEspera * num(state.tarifaEspera, 0);
+  var costoFijo = (tiempoManejoHoras + horasEspera) * num(state.tarifaFija, 0);
   var costoDirecto = costoGasolina + costoCasetas;
-  var costoManoObra = costoManejo + costoEspera;
+  var costoManoObra = costoManejo + costoEspera + costoFijo;
   var costoTotal = costoDirecto + costoManoObra;
   var margen = num(state.margen, 0);
   var precioConMargen = costoTotal * (1 + margen / 100);
@@ -193,7 +195,7 @@ function calcular(){
   return {
     distanciaTotal: distanciaTotal, tiempoManejoHoras: tiempoManejoHoras,
     costoGasolina: costoGasolina, costoCasetas: costoCasetas,
-    costoManejo: costoManejo, costoEspera: costoEspera,
+    costoManejo: costoManejo, costoEspera: costoEspera, costoFijo: costoFijo,
     costoTotal: costoTotal, precioConMargen: precioConMargen,
     ajustePercibido: ajustePercibido, precioAjustado: precioAjustado,
     precioRedondeado: precioRedondeado, pasajeros: pasajeros,
@@ -289,7 +291,10 @@ function render(){
             '<div><label>Hora de manejo ($/h)</label><input type="number" inputmode="numeric" min="0" step="10" value="'+state.tarifaManejo+'" data-bind="tarifaManejo"></div>'+
             '<div><label>Hora de espera ($/h)</label><input type="number" inputmode="numeric" min="0" step="10" value="'+state.tarifaEspera+'" data-bind="tarifaEspera"></div>'+
           '</div>'+
-          '<div class="hint">Estos valores se guardan en este teléfono y se usan la próxima vez que abras la calculadora.</div>'+
+          '<div class="row">'+
+            '<div><label>Seguro+mant.+deprec. ($/h)</label><input type="number" inputmode="decimal" min="0" step="0.5" value="'+state.tarifaFija+'" data-bind="tarifaFija"></div>'+
+          '</div>'+
+          '<div class="hint">El cargo de seguro+mantenimiento+depreciación ($73.50/h por defecto, 29-nov-2026) se cobra por cada hora de manejo+espera — es tu piso real, no un extra opcional. Ver `claude/seguro-costeo-addendum.md` del proyecto. Estos valores se guardan en este teléfono y se usan la próxima vez que abras la calculadora.</div>'+
         '</div>'+
       '</div>'+
 
@@ -303,6 +308,7 @@ function render(){
           '<div><span>Casetas</span><strong>'+money(r.costoCasetas)+'</strong></div>'+
           '<div><span>Manejo ('+r.tiempoManejoHoras.toFixed(1)+' h)</span><strong>'+money(r.costoManejo)+'</strong></div>'+
           '<div><span>Espera</span><strong>'+money(r.costoEspera)+'</strong></div>'+
+          '<div><span>Seguro+mant.+deprec.</span><strong>'+money(r.costoFijo)+'</strong></div>'+
           '<div><span>Costo total (piso)</span><strong>'+money(r.costoTotal)+'</strong></div>'+
           '<div><span>Con margen ('+num(state.margen,0)+'%)</span><strong>'+money(r.precioConMargen)+'</strong></div>'+
           (r.ajustePercibido?('<div><span>Ajuste zona/cliente ('+r.ajustePercibido+'%)</span><strong>'+money(r.precioAjustado-r.precioConMargen)+'</strong></div>'):'')+
@@ -313,7 +319,7 @@ function render(){
         '<div class="hint" style="margin-top:8px;color:rgba(255,255,255,0.75)">Un clic hace las dos cosas: abre el evento en tu Google Calendar (para que te llegue el recordatorio) y guarda el viaje como "reservado" en tu registro.</div>'+
       '</div>'+
 
-      '<p class="footer-note">Mismo modelo que tarifario_destinos_mayab.xlsx: gasolina real + casetas + $/hora de manejo y espera + margen + ajuste por zona/cliente, redondeado a $50. El costeo es tu piso; el ajuste es cuánto más puedes pedir cuando el valor percibido lo justifica.</p>'+
+      '<p class="footer-note">Mismo modelo que tarifario_destinos_mayab.xlsx: gasolina real + casetas + $/hora de manejo y espera + seguro/mantenimiento/depreciación + margen + ajuste por zona/cliente, redondeado a $50. El costeo (con seguro+mant.+deprec. incluidos, desde el 29-nov-2026) es tu piso real — el ajuste es cuánto más puedes pedir cuando el valor percibido lo justifica.</p>'+
     '</div>';
 
   document.getElementById('app').innerHTML = html;
@@ -327,7 +333,7 @@ function attachListeners(){
       var key = el.getAttribute('data-bind');
       var caret = el.selectionStart;
       state[key] = el.value;
-      if (['precioGas','tarifaManejo','tarifaEspera','margen'].indexOf(key) !== -1){
+      if (['precioGas','tarifaManejo','tarifaEspera','tarifaFija','margen'].indexOf(key) !== -1){
         state[key] = num(el.value, state[key]);
         saveDefaults();
       }
