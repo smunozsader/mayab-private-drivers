@@ -76,10 +76,23 @@
   "aggregateRating": {
     "@type": "AggregateRating",
     "ratingValue": "5.0",
-    "reviewCount": "4",
+    "reviewCount": "5",
     "bestRating": "5"
   },
   "review": [
+    {
+      "@type": "Review",
+      "author": {
+        "@type": "Person",
+        "name": "Z Ryo"
+      },
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": "5",
+        "bestRating": "5"
+      },
+      "reviewBody": "Great driver, fun to be with that you do not get bored during long drives, speaks English perfectly and strong knowledge of the area that can guide you everywhere. The most important things is that he is trustworthy and you can relax when you are with him. Highly recommended."
+    },
     {
       "@type": "Review",
       "author": {
@@ -338,6 +351,11 @@ select,input{font-family:inherit}
   var ALL = OFFICIAL.concat(ESTIMATED);
   var DESTINOS = ["Progreso", "Celestún", "Sisal", "Uxmal", "Chichén Itzá", "Chichén Itzá + Valladolid", "Izamal", "Edzná (Campeche)", "Valladolid", "Cancún", "Ruta Puuc", "Ruta Cenotes"];
   var REVIEWS = [
+  {
+    "name": "Z Ryo",
+    "lang": "en",
+    "quote": "Great driver, fun to be with that you do not get bored during long drives, speaks English perfectly and strong knowledge of the area that can guide you everywhere. The most important things is that he is trustworthy and you can relax when you are with him. Highly recommended."
+  },
   {
     "name": "Pauline Wimmer",
     "lang": "en",
