@@ -407,6 +407,7 @@ select,input{font-family:inherit}
     "resenaFormInvalid": "Please add your name and a short comment.",
     "resenasSitioEmpty": "Be the first to leave a review here.",
     "resenasSitioLoading": "Loading reviews…",
+    "resenaRespuestaLabel": "Response from the owner",
     "whyTitle": "Why ride with us",
     "whySub": "Here's what we can offer.",
     "why1Title": "We'll understand each other",
@@ -515,6 +516,7 @@ select,input{font-family:inherit}
     "resenaFormInvalid": "Agrega tu nombre y un comentario breve.",
     "resenasSitioEmpty": "Sé el primero en dejar una reseña aquí.",
     "resenasSitioLoading": "Cargando reseñas…",
+    "resenaRespuestaLabel": "Respuesta del propietario",
     "whyTitle": "Por qué viajar con nosotros",
     "whySub": "Esto es lo que te podemos ofrecer.",
     "why1Title": "Nos vamos a entender",
@@ -623,6 +625,7 @@ select,input{font-family:inherit}
     "resenaFormInvalid": "Ajoutez votre nom et un court commentaire.",
     "resenasSitioEmpty": "Soyez le premier à laisser un avis ici.",
     "resenasSitioLoading": "Chargement des avis…",
+    "resenaRespuestaLabel": "Réponse du propriétaire",
     "whyTitle": "Pourquoi voyager avec nous",
     "whySub": "Voici ce que nous pouvons vous offrir.",
     "why1Title": "On se comprendra",
@@ -731,6 +734,7 @@ select,input{font-family:inherit}
     "resenaFormInvalid": "Aggiungi il tuo nome e un breve commento.",
     "resenasSitioEmpty": "Sii il primo a lasciare una recensione qui.",
     "resenasSitioLoading": "Caricamento recensioni…",
+    "resenaRespuestaLabel": "Risposta del proprietario",
     "whyTitle": "Perché viaggiare con noi",
     "whySub": "Ecco cosa possiamo offrirti.",
     "why1Title": "Ci capiremo",
@@ -897,12 +901,31 @@ select,input{font-family:inherit}
       return '<span style="display:inline-flex;gap:2px;vertical-align:middle">'+out+'</span>';
     }
     function siteReviewCard(r){
+      var t2 = ALL_T[state.lang] || ALL_T.es;
       var stars = '';
       for (var i=0;i<5;i++) stars += '<span style="opacity:'+(i<r.rating?'1':'.25')+'">'+ICONS.star+'</span>';
+      var initial = (r.name||'?').trim().charAt(0).toUpperCase() || '?';
+      var dateStr = '';
+      try { dateStr = new Date(r.createdAt).toLocaleDateString(state.lang==='es'?'es-MX':state.lang, {year:'numeric',month:'short',day:'numeric'}); } catch(e){ dateStr=''; }
+      var replyBlock = '';
+      if (r.reply && r.reply.text) {
+        var replyDateStr = '';
+        try { replyDateStr = new Date(r.reply.createdAt).toLocaleDateString(state.lang==='es'?'es-MX':state.lang, {year:'numeric',month:'short',day:'numeric'}); } catch(e){ replyDateStr=''; }
+        replyBlock = '<div style="margin-top:4px;background:var(--cream);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:4px">'+
+          '<div style="font-size:13px;font-weight:700;color:var(--ink)">'+esc(t2.resenaRespuestaLabel)+' · Mayab Private Drivers'+(replyDateStr?(' · '+esc(replyDateStr)):'')+'</div>'+
+          '<p style="margin:0;font-size:15px;line-height:1.55;color:var(--ink-soft)">'+esc(r.reply.text)+'</p>'+
+        '</div>';
+      }
       return '<div style="flex:1 1 260px;min-width:240px;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px">'+
-        '<span style="display:inline-flex;gap:2px">'+stars+'</span>'+
+        '<div style="display:flex;align-items:center;gap:10px">'+
+          '<span style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--petrol-deep);color:var(--white);font-weight:700;font-size:15px;flex:none">'+esc(initial)+'</span>'+
+          '<div style="display:flex;flex-direction:column;gap:2px">'+
+            '<span style="font-size:14.5px;font-weight:700;color:var(--ink)">'+esc(r.name)+'</span>'+
+            '<span style="display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-soft)">'+stars+(dateStr?('<span>'+esc(dateStr)+'</span>'):'')+'</span>'+
+          '</div>'+
+        '</div>'+
         '<p style="margin:0;font-size:16px;line-height:1.6;color:var(--ink)">“'+esc(r.comment)+'”</p>'+
-        '<div style="margin-top:auto;font-size:14.5px;font-weight:700;color:var(--ink-soft)">'+esc(r.name)+'</div>'+
+        replyBlock+
       '</div>';
     }
     function reviewCard(r){
