@@ -444,6 +444,9 @@ select,input{font-family:inherit}
     "officialGroupLabel": "Official reference rates",
     "estimatedGroupLabel": "Estimated zones (not officially listed)",
     "destinoLabel": "Destination",
+    "destinoOtherOpt": "Other (tell us your plan)",
+    "tourRequestLabel": "Describe your day tour",
+    "tourRequestPh": "Places you'd like to visit, pickup time, any special requests…",
     "pasajerosLabel": "Passengers",
     "pasajeroWord": "passenger(s)",
     "nombreLabel": "Name (optional)",
@@ -482,6 +485,7 @@ select,input{font-family:inherit}
     "waZoneLabel": "Zone: ",
     "waZonePending": "(to be confirmed)",
     "waDestinoLabel": "Destination: ",
+    "waTourRequestLabel": "Plan: ",
     "waPassengersLabel": "Passengers: ",
     "waNameLabel": "Name: ",
     "waPhoneLabel": "Phone: ",
@@ -553,6 +557,9 @@ select,input{font-family:inherit}
     "officialGroupLabel": "Tarifario de referencia oficial",
     "estimatedGroupLabel": "Zonas estimadas (sin tarifario oficial)",
     "destinoLabel": "Destino",
+    "destinoOtherOpt": "Otro (cuéntanos tu plan)",
+    "tourRequestLabel": "Describe tu tour",
+    "tourRequestPh": "Lugares que quieres visitar, hora de salida, peticiones especiales…",
     "pasajerosLabel": "Pasajeros",
     "pasajeroWord": "pasajero(s)",
     "nombreLabel": "Nombre (opcional)",
@@ -591,6 +598,7 @@ select,input{font-family:inherit}
     "waZoneLabel": "Zona: ",
     "waZonePending": "(pendiente de confirmar)",
     "waDestinoLabel": "Destino: ",
+    "waTourRequestLabel": "Plan: ",
     "waPassengersLabel": "Pasajeros: ",
     "waNameLabel": "Nombre: ",
     "waPhoneLabel": "Teléfono: ",
@@ -662,6 +670,9 @@ select,input{font-family:inherit}
     "officialGroupLabel": "Tarifs de référence officiels",
     "estimatedGroupLabel": "Zones estimées (hors tarif officiel)",
     "destinoLabel": "Destination",
+    "destinoOtherOpt": "Autre (décrivez votre projet)",
+    "tourRequestLabel": "Décrivez votre excursion",
+    "tourRequestPh": "Lieux à visiter, heure de départ, demandes particulières…",
     "pasajerosLabel": "Passagers",
     "pasajeroWord": "passager(s)",
     "nombreLabel": "Nom (facultatif)",
@@ -700,6 +711,7 @@ select,input{font-family:inherit}
     "waZoneLabel": "Zone : ",
     "waZonePending": "(à confirmer)",
     "waDestinoLabel": "Destination : ",
+    "waTourRequestLabel": "Projet : ",
     "waPassengersLabel": "Passagers : ",
     "waNameLabel": "Nom : ",
     "waPhoneLabel": "Téléphone : ",
@@ -771,6 +783,9 @@ select,input{font-family:inherit}
     "officialGroupLabel": "Tariffe di riferimento ufficiali",
     "estimatedGroupLabel": "Zone stimate (senza tariffa ufficiale)",
     "destinoLabel": "Destinazione",
+    "destinoOtherOpt": "Altro (raccontaci il tuo piano)",
+    "tourRequestLabel": "Descrivi il tuo tour",
+    "tourRequestPh": "Luoghi da visitare, orario di partenza, richieste particolari…",
     "pasajerosLabel": "Passeggeri",
     "pasajeroWord": "passeggero/i",
     "nombreLabel": "Nome (facoltativo)",
@@ -809,6 +824,7 @@ select,input{font-family:inherit}
     "waZoneLabel": "Zona: ",
     "waZonePending": "(da confermare)",
     "waDestinoLabel": "Destinazione: ",
+    "waTourRequestLabel": "Piano: ",
     "waPassengersLabel": "Passeggeri: ",
     "waNameLabel": "Nome: ",
     "waPhoneLabel": "Telefono: ",
@@ -844,6 +860,7 @@ select,input{font-family:inherit}
     service: 'transfer',
     zoneBooking: '',
     destino: DESTINOS[0],
+    tourRequest: '',
     passengers: 1,
     name: '',
     phone: '',
@@ -872,7 +889,10 @@ select,input{font-family:inherit}
     var lines = [t.waGreeting];
     lines.push(t.waServiceLabel + (svcNames[state.service] || state.service));
     if (state.service === 'transfer') lines.push(t.waZoneLabel + (state.zoneBooking || t.waZonePending));
-    if (state.service === 'destino') lines.push(t.waDestinoLabel + state.destino);
+    if (state.service === 'destino') {
+      lines.push(t.waDestinoLabel + (state.destino === '__other__' ? t.destinoOtherOpt : state.destino));
+      if (state.destino === '__other__' && state.tourRequest) lines.push(t.waTourRequestLabel + state.tourRequest);
+    }
     lines.push(t.waPassengersLabel + state.passengers);
     if (state.name) lines.push(t.waNameLabel + state.name);
     if (state.phone) lines.push(t.waPhoneLabel + state.phone);
@@ -1144,7 +1164,12 @@ select,input{font-family:inherit}
               '<label for="destinoSelect" style="display:block;font-weight:700;font-size:16.5px;color:var(--ink);margin-bottom:8px">'+esc(t.destinoLabel)+'</label>'+
               '<select id="destinoSelect" data-bind="destino" style="width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);font-size:21px;color:var(--ink);background:var(--cream)">'+
                 DESTINOS.map(function(d){ return '<option value="'+esc(d)+'"'+(state.destino===d?' selected':'')+'>'+esc(d)+'</option>'; }).join('')+
+                '<option value="__other__"'+(state.destino==='__other__'?' selected':'')+'>'+esc(t.destinoOtherOpt)+'</option>'+
               '</select>'+
+              (state.destino==='__other__'?(
+                '<label for="tourRequestInput" style="display:block;font-weight:700;font-size:16.5px;color:var(--ink);margin:16px 0 8px">'+esc(t.tourRequestLabel)+'</label>'+
+                '<textarea id="tourRequestInput" rows="3" maxlength="600" data-bind="tourRequest" placeholder="'+esc(t.tourRequestPh)+'" style="width:100%;box-sizing:border-box;padding:12px 14px;border-radius:10px;border:1px solid var(--line);font-size:18px;color:var(--ink);background:var(--cream);font-family:inherit;resize:vertical">'+esc(state.tourRequest)+'</textarea>'
+              ):'')+
             '</div>'
           ):'')+
 
