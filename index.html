@@ -455,6 +455,7 @@ select,input{font-family:inherit}
     "submitEmailBtn": "Send by email",
     "orLabel": "Or",
     "calendlyBtn": "Book a quick call",
+    "bookOnlineBtn": "Book your ride online",
     "contactoTitle": "Get in touch",
     "contactoZona": "Mérida and the Yucatán Peninsula",
     "contactoDisponibilidad": "Availability by advance booking",
@@ -564,6 +565,7 @@ select,input{font-family:inherit}
     "submitEmailBtn": "Enviar por correo",
     "orLabel": "O",
     "calendlyBtn": "Agenda una llamada rápida",
+    "bookOnlineBtn": "Reserva tu viaje en línea",
     "contactoTitle": "Contacto",
     "contactoZona": "Mérida y Península de Yucatán",
     "contactoDisponibilidad": "Disponibilidad bajo reserva previa",
@@ -673,6 +675,7 @@ select,input{font-family:inherit}
     "submitEmailBtn": "Envoyer par e-mail",
     "orLabel": "Ou",
     "calendlyBtn": "Réserver un appel rapide",
+    "bookOnlineBtn": "Réservez votre trajet en ligne",
     "contactoTitle": "Contact",
     "contactoZona": "Mérida et la péninsule du Yucatán",
     "contactoDisponibilidad": "Disponibilité sur réservation préalable",
@@ -782,6 +785,7 @@ select,input{font-family:inherit}
     "submitEmailBtn": "Invia una email",
     "orLabel": "Oppure",
     "calendlyBtn": "Prenota una chiamata rapida",
+    "bookOnlineBtn": "Prenota la tua corsa online",
     "contactoTitle": "Contatti",
     "contactoZona": "Mérida e la penisola dello Yucatán",
     "contactoDisponibilidad": "Disponibilità su prenotazione",
@@ -838,6 +842,7 @@ select,input{font-family:inherit}
   var WA_NUMBER = "529992005550";
   var EMAIL = "mayabprivatedrivers@gmail.com";
   var CALENDLY = "https://calendly.com/mayabprivatedrivers/30min";
+  var BOOKING_PAGE = "https://calendar.app.google/W1muiaR1484AdKoJ8";
 
   var state = {
     lang: "en",
@@ -1180,6 +1185,7 @@ select,input{font-family:inherit}
             '<div style="flex:1;height:1px;background:var(--line)"></div>'+
           '</div>'+
 
+          '<a href="'+BOOKING_PAGE+'" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;box-sizing:border-box;background:var(--petrol-deep);color:var(--white);font-weight:700;font-size:16.5px;padding:15px;border-radius:12px;margin-bottom:12px">'+ICONS.calendar+esc(t.bookOnlineBtn)+'</a>'+
           '<a href="'+CALENDLY+'" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;box-sizing:border-box;background:var(--cream);border:1.5px solid var(--line);color:var(--ink);font-weight:700;font-size:16px;padding:14px;border-radius:12px">'+ICONS.calendar+esc(t.calendlyBtn)+'</a>'+
         '</div>'+
       '</div>'+
