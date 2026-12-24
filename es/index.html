@@ -941,7 +941,7 @@ select,input{font-family:inherit}
       var fs = compact ? '13px' : '21px';
       return '<button type="button" data-action="setLang" data-lang="'+code+'" aria-pressed="'+active+'" style="padding:'+pad+';border-radius:999px;border:none;font-size:'+fs+';font-weight:800;background:'+(active?langActiveBg:langIdleBg)+';color:'+(active?langActiveFg:langIdleFg)+'">'+code.toUpperCase()+'</button>';
     }
-    var TOUR_PAGES = {'Uxmal': 'tours/uxmal/'};
+    var TOUR_PAGES = {'Uxmal': 'tours/uxmal/', 'Chichén Itzá': 'tours/chichen-itza/'};
     function destChip(name){
       var active = state.destino === name;
       if (TOUR_PAGES[name]) {
