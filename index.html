@@ -417,7 +417,7 @@ select,input{font-family:inherit}
     "otherServicesText": "Looking for something else — an hourly ride, a chauffeured rental, or a pet transport?",
     "otherServicesCta": "Ask us on WhatsApp →",
     "destinosTitle": "Popular destinations",
-    "destinosHelper": "Tap one to start your request — Uxmal, Chichén Itzá and Izamal (→) open a full photo tour page. Don't see your destination? We're happy to quote it too.",
+    "destinosHelper": "Tap one to start your request — Uxmal, Chichén Itzá, Izamal and Progreso (→) open a full photo tour page. Don't see your destination? We're happy to quote it too.",
     "testimoniosTitle": "What our riders say",
     "testimoniosSub": "Real, unedited reviews from Google.",
     "testimoniosRatingLabel": "out of 5 · {n} reviews on Google",
@@ -533,7 +533,7 @@ select,input{font-family:inherit}
     "otherServicesText": "¿Buscas algo más — tour por hora, renta con chofer o traslado de mascotas?",
     "otherServicesCta": "Pregúntanos por WhatsApp →",
     "destinosTitle": "Destinos populares",
-    "destinosHelper": "Toca uno para armar tu solicitud — Uxmal, Chichén Itzá e Izamal (→) abren una página con fotos del tour. ¿No ves tu destino? También te lo cotizamos.",
+    "destinosHelper": "Toca uno para armar tu solicitud — Uxmal, Chichén Itzá, Izamal y Progreso (→) abren una página con fotos del tour. ¿No ves tu destino? También te lo cotizamos.",
     "testimoniosTitle": "Lo que dicen quienes ya viajaron con nosotros",
     "testimoniosSub": "Reseñas reales de Google, sin editar.",
     "testimoniosRatingLabel": "de 5 · {n} reseñas en Google",
@@ -649,7 +649,7 @@ select,input{font-family:inherit}
     "otherServicesText": "Besoin d'autre chose — à l'heure, location avec chauffeur, transport d'animaux ?",
     "otherServicesCta": "Demandez-nous sur WhatsApp →",
     "destinosTitle": "Destinations populaires",
-    "destinosHelper": "Touchez-en une pour préremplir votre demande — Uxmal, Chichén Itzá et Izamal (→) ouvrent une page photos du circuit. Votre destination n'y est pas ? Nous pouvons aussi la cotiser.",
+    "destinosHelper": "Touchez-en une pour préremplir votre demande — Uxmal, Chichén Itzá, Izamal et Progreso (→) ouvrent une page photos du circuit. Votre destination n'y est pas ? Nous pouvons aussi la cotiser.",
     "testimoniosTitle": "Ce qu'en disent nos passagers",
     "testimoniosSub": "Avis réels de Google, non modifiés.",
     "testimoniosRatingLabel": "sur 5 · {n} avis sur Google",
@@ -765,7 +765,7 @@ select,input{font-family:inherit}
     "otherServicesText": "Cerchi altro — noleggio a ore, noleggio con autista o trasporto animali?",
     "otherServicesCta": "Chiedici su WhatsApp →",
     "destinosTitle": "Destinazioni popolari",
-    "destinosHelper": "Toccane una per precompilare la richiesta — Uxmal, Chichén Itzá e Izamal (→) aprono una pagina con le foto del tour. Non vedi la tua destinazione? Possiamo comunque fare un preventivo.",
+    "destinosHelper": "Toccane una per precompilare la richiesta — Uxmal, Chichén Itzá, Izamal e Progreso (→) aprono una pagina con le foto del tour. Non vedi la tua destinazione? Possiamo comunque fare un preventivo.",
     "testimoniosTitle": "Cosa dicono i nostri passeggeri",
     "testimoniosSub": "Recensioni reali di Google, non modificate.",
     "testimoniosRatingLabel": "su 5 · {n} recensioni su Google",
@@ -941,7 +941,7 @@ select,input{font-family:inherit}
       var fs = compact ? '13px' : '21px';
       return '<button type="button" data-action="setLang" data-lang="'+code+'" aria-pressed="'+active+'" style="padding:'+pad+';border-radius:999px;border:none;font-size:'+fs+';font-weight:800;background:'+(active?langActiveBg:langIdleBg)+';color:'+(active?langActiveFg:langIdleFg)+'">'+code.toUpperCase()+'</button>';
     }
-    var TOUR_PAGES = {'Uxmal': 'tours/uxmal/', 'Chichén Itzá': 'tours/chichen-itza/', 'Izamal': 'tours/izamal/'};
+    var TOUR_PAGES = {'Uxmal': 'tours/uxmal/', 'Chichén Itzá': 'tours/chichen-itza/', 'Izamal': 'tours/izamal/', 'Progreso': 'tours/progreso/'};
     function destChip(name){
       var active = state.destino === name;
       if (TOUR_PAGES[name]) {
