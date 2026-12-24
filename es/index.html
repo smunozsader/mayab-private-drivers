@@ -941,8 +941,12 @@ select,input{font-family:inherit}
       var fs = compact ? '13px' : '21px';
       return '<button type="button" data-action="setLang" data-lang="'+code+'" aria-pressed="'+active+'" style="padding:'+pad+';border-radius:999px;border:none;font-size:'+fs+';font-weight:800;background:'+(active?langActiveBg:langIdleBg)+';color:'+(active?langActiveFg:langIdleFg)+'">'+code.toUpperCase()+'</button>';
     }
+    var TOUR_PAGES = {'Uxmal': 'tours/uxmal/'};
     function destChip(name){
       var active = state.destino === name;
+      if (TOUR_PAGES[name]) {
+        return '<a href="'+TOUR_PAGES[name]+'" style="display:inline-block;padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);color:var(--ink);font-size:15.5px;font-weight:700;white-space:nowrap;text-decoration:none">'+esc(name)+'</a>';
+      }
       return '<button type="button" data-action="pickDestino" data-destino="'+esc(name)+'" style="padding:9px 16px;border-radius:999px;border:1.5px solid '+(active?'var(--petrol-deep)':'var(--line)')+';background:'+(active?'var(--petrol-deep)':'var(--white)')+';color:'+(active?'var(--white)':'var(--ink)')+';font-size:15.5px;font-weight:700;cursor:pointer;white-space:nowrap">'+esc(name)+'</button>';
     }
     function star5(){

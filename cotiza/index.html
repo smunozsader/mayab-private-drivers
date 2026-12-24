@@ -98,6 +98,20 @@ var DEST_PRICES = [
 
 var state = { modo: 'zona', zona: '', destino: '', destinoLibre: '', pasajeros: 1 };
 
+(function preloadFromUrl(){
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var destinoParam = params.get('destino');
+    if (destinoParam) {
+      var match = DEST_PRICES.filter(function(d){ return d.name.toLowerCase() === destinoParam.toLowerCase(); })[0];
+      if (match) {
+        state.modo = 'destino';
+        state.destino = match.name;
+      }
+    }
+  } catch (e) {}
+})();
+
 var WA_NUM = '+52 999 200 5550';
 function waLink(msg){
   return 'https://wa.me/' + WA_NUM.replace(/[^0-9]/g,'') + '?text=' + encodeURIComponent(msg);
