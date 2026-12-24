@@ -43,6 +43,8 @@ select,input[type=number]{width:100%;padding:12px 13px;border-radius:10px;border
 .footer-note{font-size:12.5px;color:var(--ink-soft);text-align:center;margin:20px 0 30px;line-height:1.6}
 .back-link{display:inline-block;margin-top:4px;font-size:13.5px}
 </style>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <div id="app"></div>
@@ -225,6 +227,13 @@ function attachListeners(){
 }
 
 render();
+
+document.addEventListener('click', function(e){
+  var link = e.target.closest && e.target.closest('a.wa-btn[href]');
+  if (link && window.va) {
+    va('event', { name: 'whatsapp_click', data: { section: 'cotiza' } });
+  }
+});
 </script>
 </body>
 </html>

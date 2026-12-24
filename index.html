@@ -238,6 +238,8 @@ select,input{font-family:inherit}
   .back-to-top{bottom:94px}
 }
 </style>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <div id="app"></div>
@@ -1356,6 +1358,7 @@ select,input{font-family:inherit}
       state.reviewRating = 5;
       state.reviewWebsite = '';
       state.reviewStatus = 'sent';
+      if (window.va) va('event', { name: 'review_submitted' });
       render();
     }).catch(function(){
       state.reviewStatus = 'error';
@@ -1380,6 +1383,18 @@ select,input{font-family:inherit}
   document.addEventListener('click', function(e){
     var btn = e.target.closest && e.target.closest('#backToTopBtn');
     if (btn) window.scrollTo({top:0, behavior:'smooth'});
+    var link = e.target.closest && e.target.closest('a[href]');
+    if (link && window.va) {
+      var href = link.getAttribute('href') || '';
+      var section = (link.closest('[id]') || {}).id || 'unknown';
+      if (href.indexOf('wa.me') === 0 || href.indexOf('https://wa.me') === 0) {
+        va('event', { name: 'whatsapp_click', data: { section: section } });
+      } else if (href.indexOf('sms:') === 0) {
+        va('event', { name: 'sms_click', data: { section: section } });
+      } else if (href.indexOf('mailto:') === 0) {
+        va('event', { name: 'email_click', data: { section: section } });
+      }
+    }
   });
   window.addEventListener('scroll', function(){
     var btn = document.getElementById('backToTopBtn');
