@@ -417,7 +417,7 @@ select,input{font-family:inherit}
     "otherServicesText": "Looking for something else — an hourly ride, a chauffeured rental, or a pet transport?",
     "otherServicesCta": "Ask us on WhatsApp →",
     "destinosTitle": "Popular destinations",
-    "destinosHelper": "Tap one to start your request. Don't see your destination? We're happy to quote it too.",
+    "destinosHelper": "Tap one to start your request — Uxmal and Chichén Itzá (→) open a full photo tour page. Don't see your destination? We're happy to quote it too.",
     "testimoniosTitle": "What our riders say",
     "testimoniosSub": "Real, unedited reviews from Google.",
     "testimoniosRatingLabel": "out of 5 · {n} reviews on Google",
@@ -533,7 +533,7 @@ select,input{font-family:inherit}
     "otherServicesText": "¿Buscas algo más — tour por hora, renta con chofer o traslado de mascotas?",
     "otherServicesCta": "Pregúntanos por WhatsApp →",
     "destinosTitle": "Destinos populares",
-    "destinosHelper": "Toca uno para armar tu solicitud. ¿No ves tu destino? También te lo cotizamos.",
+    "destinosHelper": "Toca uno para armar tu solicitud — Uxmal y Chichén Itzá (→) abren una página con fotos del tour. ¿No ves tu destino? También te lo cotizamos.",
     "testimoniosTitle": "Lo que dicen quienes ya viajaron con nosotros",
     "testimoniosSub": "Reseñas reales de Google, sin editar.",
     "testimoniosRatingLabel": "de 5 · {n} reseñas en Google",
@@ -649,7 +649,7 @@ select,input{font-family:inherit}
     "otherServicesText": "Besoin d'autre chose — à l'heure, location avec chauffeur, transport d'animaux ?",
     "otherServicesCta": "Demandez-nous sur WhatsApp →",
     "destinosTitle": "Destinations populaires",
-    "destinosHelper": "Touchez-en une pour préremplir votre demande. Votre destination n'y est pas ? Nous pouvons aussi la cotiser.",
+    "destinosHelper": "Touchez-en une pour préremplir votre demande — Uxmal et Chichén Itzá (→) ouvrent une page photos du circuit. Votre destination n'y est pas ? Nous pouvons aussi la cotiser.",
     "testimoniosTitle": "Ce qu'en disent nos passagers",
     "testimoniosSub": "Avis réels de Google, non modifiés.",
     "testimoniosRatingLabel": "sur 5 · {n} avis sur Google",
@@ -765,7 +765,7 @@ select,input{font-family:inherit}
     "otherServicesText": "Cerchi altro — noleggio a ore, noleggio con autista o trasporto animali?",
     "otherServicesCta": "Chiedici su WhatsApp →",
     "destinosTitle": "Destinazioni popolari",
-    "destinosHelper": "Toccane una per precompilare la richiesta. Non vedi la tua destinazione? Possiamo comunque fare un preventivo.",
+    "destinosHelper": "Toccane una per precompilare la richiesta — Uxmal e Chichén Itzá (→) aprono una pagina con le foto del tour. Non vedi la tua destinazione? Possiamo comunque fare un preventivo.",
     "testimoniosTitle": "Cosa dicono i nostri passeggeri",
     "testimoniosSub": "Recensioni reali di Google, non modificate.",
     "testimoniosRatingLabel": "su 5 · {n} recensioni su Google",
@@ -945,7 +945,7 @@ select,input{font-family:inherit}
     function destChip(name){
       var active = state.destino === name;
       if (TOUR_PAGES[name]) {
-        return '<a href="'+TOUR_PAGES[name]+'" style="display:inline-block;padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);color:var(--ink);font-size:15.5px;font-weight:700;white-space:nowrap;text-decoration:none">'+esc(name)+'</a>';
+        return '<a href="'+TOUR_PAGES[name]+'" style="display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;border:1.5px solid var(--petrol);background:var(--white);color:var(--petrol-deep);font-size:15.5px;font-weight:700;white-space:nowrap;text-decoration:none">'+esc(name)+'<span aria-hidden="true" style="font-size:13px;font-weight:800">\u2192</span></a>';
       }
       return '<button type="button" data-action="pickDestino" data-destino="'+esc(name)+'" style="padding:9px 16px;border-radius:999px;border:1.5px solid '+(active?'var(--petrol-deep)':'var(--line)')+';background:'+(active?'var(--petrol-deep)':'var(--white)')+';color:'+(active?'var(--white)':'var(--ink)')+';font-size:15.5px;font-weight:700;cursor:pointer;white-space:nowrap">'+esc(name)+'</button>';
     }
