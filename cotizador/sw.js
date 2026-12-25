@@ -1,4 +1,4 @@
-const CACHE = 'cotizador-mayab-v1';
+const CACHE = 'cotizador-mayab-v2';
 const ASSETS = ['/cotizador/', '/cotizador/index.html', '/cotizador/manifest.json', '/cotizador/icon-192.png', '/cotizador/icon-512.png'];
 
 self.addEventListener('install', function(e){
