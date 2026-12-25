@@ -192,6 +192,14 @@
         "@type": "Answer",
         "text": "Espèces, virement bancaire, carte (terminal) ou paiement en ligne par carte via Stripe."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Le pourboire est-il inclus ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Le pourboire n'est pas inclus, mais il est apprécié."
+      }
     }
   ]
 }
@@ -492,6 +500,8 @@ select,input{font-family:inherit}
     "faq4A": "Yes. If you're visiting from the US or Canada and don't use WhatsApp, just send a regular SMS to +52 999 200 5550, or email us — we check both regularly.",
     "faq5Q": "What payment methods do you accept?",
     "faq5A": "Cash, bank transfer, card (terminal), or online card payment through Stripe.",
+    "faq6Q": "Are tips included?",
+    "faq6A": "Tips are not included, but they're appreciated.",
     "waGreeting": "Hi, I'd like to book with Mayab Private Drivers.",
     "waServiceLabel": "Service: ",
     "waZoneLabel": "Zone: ",
@@ -609,6 +619,8 @@ select,input{font-family:inherit}
     "faq4A": "Sí. Si vienes de Estados Unidos o Canadá y no usas WhatsApp, mándanos un SMS normal al +52 999 200 5550, o escríbenos por correo — revisamos ambos con frecuencia.",
     "faq5Q": "¿Qué formas de pago aceptan?",
     "faq5A": "Efectivo, transferencia bancaria, tarjeta (terminal) o pago en línea con tarjeta a través de Stripe.",
+    "faq6Q": "¿Se dan propinas?",
+    "faq6A": "No están incluidas, pero se agradecen.",
     "waGreeting": "Hola, quiero reservar con Mayab Private Drivers.",
     "waServiceLabel": "Servicio: ",
     "waZoneLabel": "Zona: ",
@@ -726,6 +738,8 @@ select,input{font-family:inherit}
     "faq4A": "Oui. Si vous venez des États-Unis ou du Canada et n'utilisez pas WhatsApp, envoyez-nous un SMS classique au +52 999 200 5550, ou écrivez-nous par e-mail — nous consultons les deux régulièrement.",
     "faq5Q": "Quels moyens de paiement acceptez-vous ?",
     "faq5A": "Espèces, virement bancaire, carte (terminal) ou paiement en ligne par carte via Stripe.",
+    "faq6Q": "Le pourboire est-il inclus ?",
+    "faq6A": "Le pourboire n'est pas inclus, mais il est apprécié.",
     "waGreeting": "Bonjour, je souhaite réserver avec Mayab Private Drivers.",
     "waServiceLabel": "Service : ",
     "waZoneLabel": "Zone : ",
@@ -843,6 +857,8 @@ select,input{font-family:inherit}
     "faq4A": "Sì. Se vieni da Stati Uniti o Canada e non usi WhatsApp, mandaci un SMS normale al +52 999 200 5550, oppure scrivici una email — controlliamo entrambi regolarmente.",
     "faq5Q": "Quali metodi di pagamento accettate?",
     "faq5A": "Contanti, bonifico bancario, carta (terminale) o pagamento online con carta tramite Stripe.",
+    "faq6Q": "La mancia è inclusa?",
+    "faq6A": "La mancia non è inclusa, ma è apprezzata.",
     "waGreeting": "Ciao, vorrei prenotare con Mayab Private Drivers.",
     "waServiceLabel": "Servizio: ",
     "waZoneLabel": "Zona: ",
@@ -1269,7 +1285,7 @@ select,input{font-family:inherit}
         '<h2 style="margin:0 0 10px;font-size:clamp(24px,3.4vw,34px);font-weight:700;color:var(--ink)">'+esc(t.faqTitle)+'</h2>'+
         '<p style="margin:0 0 30px;font-size:17.5px;color:var(--ink-soft);line-height:1.6">'+esc(t.faqSub)+'</p>'+
         '<div style="display:flex;flex-direction:column;gap:16px">'+
-          [1,2,3,4,5].map(function(n){
+          [1,2,3,4,5,6].map(function(n){
             return '<div style="background:var(--white);border:1px solid var(--line);border-radius:14px;padding:20px 22px">'+
               '<h3 style="margin:0 0 8px;font-size:18px;font-weight:700;color:var(--ink)">'+esc(t['faq'+n+'Q'])+'</h3>'+
               '<p style="margin:0;font-size:16px;line-height:1.6;color:var(--ink-soft)">'+esc(t['faq'+n+'A'])+'</p>'+
