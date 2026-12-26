@@ -17,6 +17,7 @@
 .lightbox-overlay.zoomed .lightbox-img-wrap img{cursor:grab;will-change:transform}
 .lightbox-overlay.zoomed.dragging .lightbox-img-wrap img{cursor:grabbing}
 .lightbox-overlay.zoomed .lightbox-counter{opacity:.35}
+.lightbox-overlay.zoomed .lightbox-close,.lightbox-overlay.zoomed .lightbox-prev,.lightbox-overlay.zoomed .lightbox-next{background:rgba(11,24,27,0.6)}
 .lightbox-close,.lightbox-prev,.lightbox-next{
   position:absolute;z-index:2;background:rgba(255,255,255,0.14);color:#fff;border:none;border-radius:999px;
   cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;
