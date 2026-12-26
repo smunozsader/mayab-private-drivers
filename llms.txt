@@ -31,6 +31,11 @@
 
 Each tour page also exists in Spanish (/es/tours/...), French (/fr/tours/...) and Italian (/it/tours/...).
 
+## Guides for expats and visitors
+
+- [Mérida Airport (MID) transportation guide](https://mayabprivatedrivers.com/blog/merida-airport-transportation/): official taxi, Va y Ven airport bus, Uber/DiDi pickup rules, rental cars and private drivers (December 2026). Also in Spanish (/es/blog/...), French (/fr/blog/...) and Italian (/it/blog/...).
+- [All guides](https://mayabprivatedrivers.com/blog/)
+
 ## Reviews
 
 - [Google Maps profile and reviews](https://www.google.com/maps?cid=17066595044163186489)
