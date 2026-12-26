@@ -2,7 +2,7 @@
 .photos img{cursor:zoom-in}
 .lightbox-overlay{
   position:fixed;inset:0;z-index:2000;display:none;align-items:center;justify-content:center;
-  background:rgba(11,24,27,0.96);touch-action:pan-y;
+  background:rgba(11,24,27,0.96);touch-action:none;overscroll-behavior:contain;
 }
 .lightbox-overlay.open{display:flex}
 .lightbox-img-wrap{
@@ -11,10 +11,14 @@
 }
 .lightbox-img-wrap img{
   max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;
-  user-select:none;-webkit-user-drag:none;box-shadow:0 10px 40px rgba(0,0,0,0.5);
+  user-select:none;-webkit-user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none;
+  box-shadow:0 10px 40px rgba(0,0,0,0.5);transform-origin:50% 50%;touch-action:none;cursor:zoom-in;
 }
+.lightbox-overlay.zoomed .lightbox-img-wrap img{cursor:grab;will-change:transform}
+.lightbox-overlay.zoomed.dragging .lightbox-img-wrap img{cursor:grabbing}
+.lightbox-overlay.zoomed .lightbox-counter{opacity:.35}
 .lightbox-close,.lightbox-prev,.lightbox-next{
-  position:absolute;background:rgba(255,255,255,0.14);color:#fff;border:none;border-radius:999px;
+  position:absolute;z-index:2;background:rgba(255,255,255,0.14);color:#fff;border:none;border-radius:999px;
   cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;
   transition:background .15s ease;
 }
