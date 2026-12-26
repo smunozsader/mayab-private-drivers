@@ -88,6 +88,7 @@ function buildBlock(src, lang) {
   out.push(START);
   out.push('<div class="static-fallback" style="max-width:860px;margin:0 auto;padding:24px 20px;line-height:1.6">');
   out.push('<header><p><strong>Mayab Private Drivers</strong> — ' + esc(t.heroBadge) + '</p></header>');
+  out.push('<nav><a href="#servicios">' + esc(t.navServices) + '</a> · <a href="#testimonios">' + esc(t.navTestimonios) + '</a> · <a href="#faq">' + esc(t.navFaq) + '</a> · <a href="' + esc((lang === 'en' ? '' : '/' + lang) + '/blog/') + '">' + esc(t.navBlog) + '</a></nav>');
   out.push('<main>');
   out.push('<h1>' + esc(t.heroTitle) + '</h1>');
   out.push('<p>' + esc(t.heroPara) + '</p>');
@@ -126,6 +127,15 @@ function buildBlock(src, lang) {
     out.push('<h3>' + esc(t['faq' + n + 'Q']) + '</h3><p>' + esc(t['faq' + n + 'A']) + '</p>');
   }
   out.push('</section>');
+
+  const BLOG_HOME = readVar(src, 'BLOG_HOME');
+  const blogBase = (lang === 'en' ? '' : '/' + lang) + '/blog/';
+  out.push('<section id="guias"><h2>' + esc(t.blogHomeTitle) + '</h2>');
+  out.push('<p>' + esc(t.blogHomeSub) + '</p><ul>');
+  BLOG_HOME.forEach(function (b) {
+    out.push('<li><a href="' + esc(blogBase + b.slug + '/') + '">' + esc(t['blog' + b.n + 'Title']) + '</a>: ' + esc(t['blog' + b.n + 'Desc']) + '</li>');
+  });
+  out.push('</ul><p><a href="' + esc(blogBase) + '">' + esc(t.blogHomeAll) + '</a></p></section>');
 
   out.push('<section id="pagos"><h2>' + esc(t.pagoTitle) + '</h2><ul>');
   ['efectivoLabel', 'transferenciaLabel', 'tarjetaLabel', 'stripeLabel'].forEach(function (k) {

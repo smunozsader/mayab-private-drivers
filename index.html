@@ -260,6 +260,7 @@ select,input{font-family:inherit}
 <!-- static-fallback:start (generado por scripts/build-static-fallback.js; render() lo reemplaza al cargar) -->
 <div class="static-fallback" style="max-width:860px;margin:0 auto;padding:24px 20px;line-height:1.6">
 <header><p><strong>Mayab Private Drivers</strong> — A certified interpreter behind the wheel</p></header>
+<nav><a href="#servicios">Services</a> · <a href="#testimonios">Reviews</a> · <a href="#faq">FAQ</a> · <a href="/blog/">Blog</a></nav>
 <main>
 <h1>Your Bilingual Private Driver in Mérida</h1>
 <p>Airport transfers and day tours across the Yucatán Peninsula. Get a quote on WhatsApp, SMS, or email — we usually reply within minutes.</p>
@@ -308,6 +309,11 @@ select,input{font-family:inherit}
 <h3>What payment methods do you accept?</h3><p>Cash, bank transfer, card (terminal), or online card payment through Stripe.</p>
 <h3>Are tips included?</h3><p>Tips are not included, but they're appreciated.</p>
 </section>
+<section id="guias"><h2>Guides for expats and visitors</h2>
+<p>Practical notes from the road: how to get around Mérida and the Yucatán Peninsula, written by a local bilingual driver.</p><ul>
+<li><a href="/blog/merida-airport-transportation/">Mérida Airport (MID) Transportation: A Guide for Expats and Visitors</a>: Your options from Mérida International Airport, what each one costs and the one detail that surprises most newcomers.</li>
+<li><a href="/blog/living-in-merida-without-a-car/">Living in Mérida Without a Car: How to Get Around Your First Months</a>: Many people who move to Mérida wait a few months before buying a car. Here is how to get around in the meantime.</li>
+</ul><p><a href="/blog/">See all guides</a></p></section>
 <section id="pagos"><h2>Payment methods</h2><ul>
 <li>Cash</li>
 <li>Bank transfer (SPEI)</li>
@@ -441,6 +447,7 @@ select,input{font-family:inherit}
   }
 ];
   var ALL = OFFICIAL.concat(ESTIMATED);
+  var BLOG_HOME = [{"n": 1, "slug": "merida-airport-transportation", "img": "/assets/fleet/kia-niro-flota-frente.webp"}, {"n": 2, "slug": "living-in-merida-without-a-car", "img": "/assets/tours/progreso/progreso-playa-palapas.webp"}];
   var DESTINOS = ["Progreso", "Celestún", "Sisal", "Uxmal", "Chichén Itzá", "Chichén Itzá + Valladolid", "Izamal", "Edzná (Campeche)", "Valladolid", "Cancún", "Ruta Puuc", "Ruta Cenotes", "Calakmul", "Maní", "Motul"];
   var REVIEWS = [
   {
@@ -473,6 +480,17 @@ select,input{font-family:inherit}
 ];
   var ALL_T = {
   "en": {
+    "navBlog": "Blog",
+    "blogHomeTitle": "Guides for expats and visitors",
+    "blogHomeSub": "Practical notes from the road: how to get around Mérida and the Yucatán Peninsula, written by a local bilingual driver.",
+    "blogHomeAll": "See all guides",
+    "blogHomeRead": "Read the guide",
+    "blog1Title": "Mérida Airport (MID) Transportation: A Guide for Expats and Visitors",
+    "blog1Desc": "Your options from Mérida International Airport, what each one costs and the one detail that surprises most newcomers.",
+    "blog1Alt": "White Kia Niro of Mayab Private Drivers, front view",
+    "blog2Title": "Living in Mérida Without a Car: How to Get Around Your First Months",
+    "blog2Desc": "Many people who move to Mérida wait a few months before buying a car. Here is how to get around in the meantime.",
+    "blog2Alt": "Palapas on the beach at Progreso",
     "navServices": "Services",
     "navTestimonios": "Reviews",
     "navFaq": "FAQ",
@@ -592,6 +610,17 @@ select,input{font-family:inherit}
     "emailSubject": "Quote request — Mayab Private Drivers"
   },
   "es": {
+    "navBlog": "Blog",
+    "blogHomeTitle": "Guías para expats y visitantes",
+    "blogHomeSub": "Notas prácticas desde el camino: cómo moverse en Mérida y la Península de Yucatán, escritas por un chofer bilingüe local.",
+    "blogHomeAll": "Ver todas las guías",
+    "blogHomeRead": "Leer la guía",
+    "blog1Title": "Transporte desde el aeropuerto de Mérida: guía para expats y visitantes",
+    "blog1Desc": "Tus opciones para salir del aeropuerto de Mérida, cuánto cuesta cada una y el detalle que sorprende a casi todos los recién llegados.",
+    "blog1Alt": "Kia Niro blanco de Mayab Private Drivers, vista frontal",
+    "blog2Title": "Vivir en Mérida: cómo moverte sin coche propio los primeros meses",
+    "blog2Desc": "Mucha gente que se muda a Mérida espera unos meses antes de comprar coche. Así puedes moverte mientras tanto.",
+    "blog2Alt": "Palapas en la playa de Progreso",
     "navServices": "Servicios",
     "navTestimonios": "Reseñas",
     "navFaq": "Preguntas",
@@ -711,6 +740,17 @@ select,input{font-family:inherit}
     "emailSubject": "Solicitud de cotización — Mayab Private Drivers"
   },
   "fr": {
+    "navBlog": "Blog",
+    "blogHomeTitle": "Guides pour expatriés et voyageurs",
+    "blogHomeSub": "Des notes pratiques venues de la route : comment se déplacer à Mérida et dans la péninsule du Yucatán, écrites par un chauffeur bilingue local.",
+    "blogHomeAll": "Voir tous les guides",
+    "blogHomeRead": "Lire le guide",
+    "blog1Title": "Transport depuis l'aéroport de Mérida : guide pour expatriés et voyageurs",
+    "blog1Desc": "Vos options pour quitter l'aéroport de Mérida, ce que coûte chacune et le détail qui surprend la plupart des nouveaux arrivants.",
+    "blog1Alt": "Kia Niro blanc de Mayab Private Drivers, vue de face",
+    "blog2Title": "Vivre à Mérida sans voiture : se déplacer les premiers mois",
+    "blog2Desc": "Beaucoup de personnes qui s'installent à Mérida attendent quelques mois avant d'acheter une voiture. Voici comment se déplacer en attendant.",
+    "blog2Alt": "Paillotes sur la plage de Progreso",
     "navServices": "Services",
     "navTestimonios": "Avis",
     "navFaq": "FAQ",
@@ -830,6 +870,17 @@ select,input{font-family:inherit}
     "emailSubject": "Demande de devis — Mayab Private Drivers"
   },
   "it": {
+    "navBlog": "Blog",
+    "blogHomeTitle": "Guide per expat e viaggiatori",
+    "blogHomeSub": "Appunti pratici dalla strada: come spostarsi a Mérida e nella penisola dello Yucatán, scritti da un autista bilingue locale.",
+    "blogHomeAll": "Vedi tutte le guide",
+    "blogHomeRead": "Leggi la guida",
+    "blog1Title": "Trasporto dall'aeroporto di Mérida: guida per expat e viaggiatori",
+    "blog1Desc": "Le tue opzioni per uscire dall'aeroporto di Mérida, quanto costa ognuna e il dettaglio che sorprende quasi tutti i nuovi arrivati.",
+    "blog1Alt": "Kia Niro bianca di Mayab Private Drivers, vista frontale",
+    "blog2Title": "Vivere a Mérida senza auto: come spostarsi nei primi mesi",
+    "blog2Desc": "Molte persone che si trasferiscono a Mérida aspettano qualche mese prima di comprare un'auto. Ecco come spostarsi nel frattempo.",
+    "blog2Alt": "Palapas sulla spiaggia di Progreso",
     "navServices": "Servizi",
     "navTestimonios": "Recensioni",
     "navFaq": "FAQ",
@@ -1038,6 +1089,7 @@ select,input{font-family:inherit}
       var fs = compact ? '13px' : '21px';
       return '<button type="button" data-action="setLang" data-lang="'+code+'" aria-pressed="'+active+'" style="padding:'+pad+';border-radius:999px;border:none;font-size:'+fs+';font-weight:800;background:'+(active?langActiveBg:langIdleBg)+';color:'+(active?langActiveFg:langIdleFg)+'">'+code.toUpperCase()+'</button>';
     }
+    var blogBase = (state.lang === 'en' ? '' : '/' + state.lang) + '/blog/';
     var TOUR_PAGES = {'Uxmal': 'tours/uxmal/', 'Chichén Itzá': 'tours/chichen-itza/', 'Izamal': 'tours/izamal/', 'Progreso': 'tours/progreso/', 'Calakmul': 'tours/calakmul/', 'Maní': 'tours/mani/', 'Motul': 'tours/motul/', 'Edzná (Campeche)': 'tours/edzna/', 'Ruta Cenotes': 'tours/ruta-cenotes/'};
     function destChip(name){
       var active = state.destino === name;
@@ -1117,6 +1169,7 @@ select,input{font-family:inherit}
             '<a href="#servicios" style="font-weight:600;font-size:16.5px;color:var(--ink)">'+esc(t.navServices)+'</a>'+
             '<a href="#testimonios" style="font-weight:600;font-size:16.5px;color:var(--ink)">'+esc(t.navTestimonios)+'</a>'+
             '<a href="#faq" style="font-weight:600;font-size:16.5px;color:var(--ink)">'+esc(t.navFaq)+'</a>'+
+            '<a href="'+blogBase+'" style="font-weight:600;font-size:16.5px;color:var(--ink)">'+esc(t.navBlog)+'</a>'+
           '</nav>'+
           '<div role="group" aria-label="Idioma / Language" style="display:flex;gap:4px;background:var(--cream-soft);padding:4px;border-radius:999px">'+
             langBtn('en')+langBtn('es')+langBtn('fr')+langBtn('it')+
@@ -1135,6 +1188,7 @@ select,input{font-family:inherit}
           '<a href="#servicios" data-action="closeMobileMenu" style="font-weight:700;font-size:19px;color:var(--ink)">'+esc(t.navServices)+'</a>'+
           '<a href="#testimonios" data-action="closeMobileMenu" style="font-weight:700;font-size:19px;color:var(--ink)">'+esc(t.navTestimonios)+'</a>'+
           '<a href="#faq" data-action="closeMobileMenu" style="font-weight:700;font-size:19px;color:var(--ink)">'+esc(t.navFaq)+'</a>'+
+          '<a href="'+blogBase+'" style="font-weight:700;font-size:19px;color:var(--ink)">'+esc(t.navBlog)+'</a>'+
         '</div>'
       ):'')+
     '</header>'+
@@ -1371,7 +1425,30 @@ select,input{font-family:inherit}
       '</div>'+
     '</section>'+
 
-    '<footer style="padding:30px 20px;text-align:center;color:var(--ink-soft);font-size:16px">'+esc(t.footerText)+'</footer>'+
+    '<section id="guias" style="padding:64px 20px">'+
+      '<div style="max-width:1180px;margin:0 auto">'+
+        '<h2 style="margin:0 0 10px;font-size:clamp(24px,3.4vw,34px);font-weight:700;color:var(--ink)">'+esc(t.blogHomeTitle)+'</h2>'+
+        '<p style="margin:0 0 30px;font-size:17.5px;color:var(--ink-soft);line-height:1.6;max-width:760px">'+esc(t.blogHomeSub)+'</p>'+
+        '<div style="display:flex;flex-wrap:wrap;gap:22px">'+
+          BLOG_HOME.map(function(b){
+            return '<a href="'+blogBase+b.slug+'/" style="flex:1 1 300px;min-width:260px;max-width:560px;display:flex;flex-direction:column;background:var(--white);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink)">'+
+              '<img src="'+b.img+'" alt="'+esc(t['blog'+b.n+'Alt'])+'" loading="lazy" width="800" height="450" style="display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover">'+
+              '<div style="padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1">'+
+                '<h3 style="margin:0;font-size:20px;font-weight:700;line-height:1.25;color:var(--petrol-deep)">'+esc(t['blog'+b.n+'Title'])+'</h3>'+
+                '<p style="margin:0;font-size:16px;line-height:1.6;color:var(--ink-soft)">'+esc(t['blog'+b.n+'Desc'])+'</p>'+
+                '<span style="margin-top:auto;font-weight:700;font-size:16px;color:var(--petrol)">'+esc(t.blogHomeRead)+' \u2192</span>'+
+              '</div>'+
+            '</a>';
+          }).join('')+
+        '</div>'+
+        '<p style="margin:26px 0 0"><a href="'+blogBase+'" style="font-weight:700;font-size:17px;color:var(--terracotta-strong)">'+esc(t.blogHomeAll)+' \u2192</a></p>'+
+      '</div>'+
+    '</section>'+
+
+    '<footer style="padding:30px 20px;text-align:center;color:var(--ink-soft);font-size:16px">'+
+      '<p style="margin:0 0 8px"><a href="'+blogBase+'" style="font-weight:600;color:var(--petrol)">'+esc(t.navBlog)+'</a></p>'+
+      '<p style="margin:0">'+esc(t.footerText)+'</p>'+
+    '</footer>'+
 
     '<div class="mobile-bottom-bar" style="position:fixed;left:0;right:0;bottom:0;z-index:50;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0));background:var(--white);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(21,50,58,0.08)">'+
       '<a href="'+waLinkGeneral+'" target="_blank" rel="noopener" style="flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--cream-soft);color:var(--petrol-deep);font-weight:700;font-size:15.5px;padding:12px 14px;border-radius:999px;border:1.5px solid var(--petrol)">'+ICONS.whatsapp+'WhatsApp</a>'+
