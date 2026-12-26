@@ -282,7 +282,7 @@ select,input{font-family:inherit}
 <li>Valladolid</li>
 <li>Cancún</li>
 <li>Ruta Puuc</li>
-<li>Ruta Cenotes</li>
+<li><a href="tours/ruta-cenotes/">Ruta Cenotes</a> (pagina del tour)</li>
 <li><a href="tours/calakmul/">Calakmul</a> (pagina del tour)</li>
 <li><a href="tours/mani/">Maní</a> (pagina del tour)</li>
 <li><a href="tours/motul/">Motul</a> (pagina del tour)</li>
@@ -1038,7 +1038,7 @@ select,input{font-family:inherit}
       var fs = compact ? '13px' : '21px';
       return '<button type="button" data-action="setLang" data-lang="'+code+'" aria-pressed="'+active+'" style="padding:'+pad+';border-radius:999px;border:none;font-size:'+fs+';font-weight:800;background:'+(active?langActiveBg:langIdleBg)+';color:'+(active?langActiveFg:langIdleFg)+'">'+code.toUpperCase()+'</button>';
     }
-    var TOUR_PAGES = {'Uxmal': 'tours/uxmal/', 'Chichén Itzá': 'tours/chichen-itza/', 'Izamal': 'tours/izamal/', 'Progreso': 'tours/progreso/', 'Calakmul': 'tours/calakmul/', 'Maní': 'tours/mani/', 'Motul': 'tours/motul/', 'Edzná (Campeche)': 'tours/edzna/'};
+    var TOUR_PAGES = {'Uxmal': 'tours/uxmal/', 'Chichén Itzá': 'tours/chichen-itza/', 'Izamal': 'tours/izamal/', 'Progreso': 'tours/progreso/', 'Calakmul': 'tours/calakmul/', 'Maní': 'tours/mani/', 'Motul': 'tours/motul/', 'Edzná (Campeche)': 'tours/edzna/', 'Ruta Cenotes': 'tours/ruta-cenotes/'};
     function destChip(name){
       var active = state.destino === name;
       if (TOUR_PAGES[name]) {

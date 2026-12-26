@@ -28,6 +28,7 @@
 - [Calakmul](https://mayabprivatedrivers.com/tours/calakmul/): two-day trip into the biosphere reserve
 - [Maní](https://mayabprivatedrivers.com/tours/mani/): Franciscan convent and Xiu history
 - [Motul](https://mayabprivatedrivers.com/tours/motul/): birthplace of the panucho
+- [Cenote route (Homún)](https://mayabprivatedrivers.com/tours/ruta-cenotes/): swimming day at Cenotes Santa Bárbara (Cascabel, Chaksikín, Xooch, Pool Cocom) and other Homún cenotes, about 1 hour from Mérida
 
 Each tour page also exists in Spanish (/es/tours/...), French (/fr/tours/...) and Italian (/it/tours/...).
 
