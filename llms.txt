@@ -1,0 +1,36 @@
+# Mayab Private Drivers
+
+> Bilingual (English-Spanish) private driver service based in Mérida, Yucatán, Mexico. Flat-rate airport transfers from Mérida International Airport (MID) and private day tours across the Yucatán Peninsula (Yucatán, Campeche and Quintana Roo), in an air-conditioned car for up to 4 passengers. The driver is a certified interpreter. Rated 5.0 on Google.
+
+- Service area: Mérida and the whole Yucatán Peninsula (Progreso, Celestún, Sisal, Uxmal, Chichén Itzá, Valladolid, Izamal, Edzná, Calakmul, Cancún and more).
+- Services: airport transfers (door to door, one flat fare per vehicle), half-day and full-day private tours, hourly driver, chauffeured car rental, pet transport.
+- Languages: English and Spanish.
+- Pricing: flat rate per vehicle, confirmed in writing before the trip (no meter, no apps). Quotes by WhatsApp, SMS or email, usually within minutes.
+- Payment: cash, bank transfer (SPEI), credit or debit card (terminal), or online card payment (Stripe).
+- Contact: WhatsApp or phone +52 999 200 5550 (https://wa.me/529992005550) · email mayabprivatedrivers@gmail.com
+- Bookings by advance reservation.
+
+## Main pages
+
+- [Home (English)](https://mayabprivatedrivers.com/): services, destinations, reviews, FAQ, contact
+- [Inicio (español)](https://mayabprivatedrivers.com/es/)
+- [Accueil (français)](https://mayabprivatedrivers.com/fr/)
+- [Home (italiano)](https://mayabprivatedrivers.com/it/)
+- [Request a quote](https://mayabprivatedrivers.com/cotiza/)
+
+## Private day tours from Mérida
+
+- [Uxmal](https://mayabprivatedrivers.com/tours/uxmal/): Puuc-style Maya city, about 1 hour south of Mérida
+- [Chichén Itzá](https://mayabprivatedrivers.com/tours/chichen-itza/): El Castillo and the Sacred Cenote
+- [Izamal](https://mayabprivatedrivers.com/tours/izamal/): the yellow colonial town and its convent
+- [Progreso](https://mayabprivatedrivers.com/tours/progreso/): beach and pier on the Gulf coast
+- [Edzná (Campeche)](https://mayabprivatedrivers.com/tours/edzna/): Building of the Five Stories
+- [Calakmul](https://mayabprivatedrivers.com/tours/calakmul/): two-day trip into the biosphere reserve
+- [Maní](https://mayabprivatedrivers.com/tours/mani/): Franciscan convent and Xiu history
+- [Motul](https://mayabprivatedrivers.com/tours/motul/): birthplace of the panucho
+
+Each tour page also exists in Spanish (/es/tours/...), French (/fr/tours/...) and Italian (/it/tours/...).
+
+## Reviews
+
+- [Google Maps profile and reviews](https://www.google.com/maps?cid=17066595044163186489)
