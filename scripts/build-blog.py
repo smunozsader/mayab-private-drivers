@@ -674,7 +674,8 @@ a{text-decoration:none}
 .card p{margin:0 0 8px;color:var(--ink-soft);font-size:16px;line-height:1.6}
 @media (max-width:640px){
   .photos{grid-template-columns:1fr}
-  .nav-links{display:none !important}
+  .nav-links{order:3;width:100%;gap:16px !important;flex-wrap:wrap}
+  .nav-links a{font-size:15.5px !important;padding:6px 0}
   .wa-btn-text{display:none}
 }
 </style>"""
@@ -712,7 +713,8 @@ def head(lang, title, desc, path, alternates, og_type):
 <meta property="og:locale" content="{u['locale']}">
 <meta property="og:image" content="{SITE}/assets/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 {STYLE}
@@ -742,6 +744,7 @@ def header(lang, alternates):
     </a>
     <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
       <nav class="nav-links" style="display:flex;align-items:center;gap:18px">
+        <a href="{p}/" style="font-weight:600;font-size:16.5px;color:var(--ink)">{u['home']}</a>
         <a href="{p}/#servicios" style="font-weight:600;font-size:16.5px;color:var(--ink)">{u['services']}</a>
         <a href="{p}/#testimonios" style="font-weight:600;font-size:16.5px;color:var(--ink)">{u['reviews']}</a>
         <a href="{p}/blog/" style="font-weight:600;font-size:16.5px;color:var(--ink)">{u['blog']}</a>
@@ -795,10 +798,10 @@ def build_post(post, lang):
     parts = [head(lang, t["title"], t["desc"], path, alternates, "article"), header(lang, alternates)]
     parts.append(f"""
 <div class="wrap" style="padding-top:18px">
-  <nav aria-label="breadcrumb" style="font-size:14px;color:var(--ink-soft)">
-    <a href="{p}/" style="color:var(--petrol);font-weight:600">{u['home']}</a>
+  <nav aria-label="breadcrumb" style="font-size:15px;color:var(--ink-soft)">
+    <a href="{p}/" style="display:inline-block;padding:8px 0;color:var(--petrol);font-weight:600;text-decoration:underline">{u['home']}</a>
     <span style="margin:0 6px">/</span>
-    <a href="{p}/blog/" style="color:var(--petrol);font-weight:600">{u['blog']}</a>
+    <a href="{p}/blog/" style="display:inline-block;padding:8px 0;color:var(--petrol);font-weight:600;text-decoration:underline">{u['blog']}</a>
     <span style="margin:0 6px">/</span>
     <span>{esc(t['short'])}</span>
   </nav>
@@ -863,8 +866,8 @@ def build_index(lang):
     parts = [head(lang, u["blogTitle"], u["blogDesc"], path, alternates, "website"), header(lang, alternates)]
     parts.append(f"""
 <div class="wrap" style="padding-top:18px">
-  <nav aria-label="breadcrumb" style="font-size:14px;color:var(--ink-soft)">
-    <a href="{p}/" style="color:var(--petrol);font-weight:600">{u['home']}</a>
+  <nav aria-label="breadcrumb" style="font-size:15px;color:var(--ink-soft)">
+    <a href="{p}/" style="display:inline-block;padding:8px 0;color:var(--petrol);font-weight:600;text-decoration:underline">{u['home']}</a>
     <span style="margin:0 6px">/</span>
     <span>{u['blog']}</span>
   </nav>
