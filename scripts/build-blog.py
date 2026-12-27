@@ -1020,7 +1020,7 @@ def build_post(post, lang):
 <main class="wrap" style="padding:18px 20px 60px">
 <article class="post">
   <h1 style="font-size:clamp(28px,5vw,40px);color:var(--petrol-deep);margin:10px 0 8px;line-height:1.15">{esc(t['title'])}</h1>
-  <p style="font-size:19px !important;margin-bottom:10px">{esc(t['lede'])}</p>
+  <p style="font-size:19px !important;margin-bottom:10px;font-weight:700;color:var(--ink)">{esc(t['lede'])}</p>
   <p style="font-size:14px !important;margin-bottom:26px">{u['published']} <time datetime="{post['date']}">{pub}</time> · Mayab Private Drivers</p>
 {render_body(lang, post, t)}
   <div class="cta">
