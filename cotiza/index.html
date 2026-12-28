@@ -52,50 +52,50 @@ select,input[type=number]{width:100%;padding:12px 13px;border-radius:10px;border
 "use strict";
 
 var OFFICIAL = [
-  {name:'Centro (Centro Histórico)', fare:260},
-  {name:'García Ginerés', fare:280},
-  {name:'Pensiones', fare:280},
-  {name:'Alemán', fare:280},
-  {name:'Gonzalo Guerrero', fare:280},
-  {name:'Colonia México', fare:300},
-  {name:'Ciudad Caucel', fare:300},
-  {name:'Las Américas', fare:300},
-  {name:'Los Héroes', fare:300},
-  {name:'Montecristo', fare:410},
-  {name:'Dzityá', fare:410},
-  {name:'La Isla / Temozón', fare:410},
-  {name:'Club de Golf La Ceiba / Yucatán', fare:550}
+  {name:'Centro (Centro Histórico)'},
+  {name:'García Ginerés'},
+  {name:'Pensiones'},
+  {name:'Alemán'},
+  {name:'Gonzalo Guerrero'},
+  {name:'Colonia México'},
+  {name:'Ciudad Caucel'},
+  {name:'Las Américas'},
+  {name:'Los Héroes'},
+  {name:'Montecristo'},
+  {name:'Dzityá'},
+  {name:'La Isla / Temozón'},
+  {name:'Club de Golf La Ceiba / Yucatán'}
 ];
 var ESTIMATED = [
-  {name:'Santa Fe', fare:430},
-  {name:'Altosano', fare:470},
-  {name:'Provincia Golf Club', fare:505},
-  {name:'Privada Blue Cedar (Komchén)', fare:515},
-  {name:'Residencial Arbórea (Conkal)', fare:515},
-  {name:'ARBELIA Privada Residencial (Conkal)', fare:535},
-  {name:'Privada Nadira (Conkal)', fare:535},
-  {name:'Conkal (centro)', fare:535},
-  {name:'San Diego Cutz Dos', fare:545},
-  {name:'Praderas del Mayab', fare:565},
-  {name:'Yaxkukul', fare:640}
+  {name:'Santa Fe'},
+  {name:'Altosano'},
+  {name:'Provincia Golf Club'},
+  {name:'Privada Blue Cedar (Komchén)'},
+  {name:'Residencial Arbórea (Conkal)'},
+  {name:'ARBELIA Privada Residencial (Conkal)'},
+  {name:'Privada Nadira (Conkal)'},
+  {name:'Conkal (centro)'},
+  {name:'San Diego Cutz Dos'},
+  {name:'Praderas del Mayab'},
+  {name:'Yaxkukul'}
 ];
 var ZONES = OFFICIAL.concat(ESTIMATED);
 
 var DEST_PRICES = [
-  {name:'Progreso', price:1200, label:'Medio día'},
-  {name:'Celestún', price:2500, label:'Día completo'},
-  {name:'Uxmal', price:1900, label:'Día completo'},
-  {name:'Chichén Itzá', price:2500, label:'Día completo'},
-  {name:'Chichén Itzá + Valladolid', price:3800, label:'Día completo extendido'},
-  {name:'Sisal', price:1800, label:'Medio día'},
-  {name:'Izamal', price:1400, label:'Medio día'},
-  {name:'Edzná (Campeche)', price:4200, label:'Día completo extendido'},
-  {name:'Edzná + Campeche (express)', price:null, label:'Día completo extendido'},
-  {name:'Edzná + Campeche (con noche)', price:null, label:'2 días, 1 noche'},
-  {name:'Valladolid', price:3100, label:'Día completo'},
-  {name:'Cancún', price:4800, label:'Día completo extendido'},
-  {name:'Ruta Puuc', price:2600, label:'Día completo'},
-  {name:'Ruta Cenotes', price:1700, label:'Día completo'}
+  {name:'Progreso', label:'Medio día'},
+  {name:'Celestún', label:'Día completo'},
+  {name:'Uxmal', label:'Día completo'},
+  {name:'Chichén Itzá', label:'Día completo'},
+  {name:'Chichén Itzá + Valladolid', label:'Día completo extendido'},
+  {name:'Sisal', label:'Medio día'},
+  {name:'Izamal', label:'Medio día'},
+  {name:'Edzná (Campeche)', label:'Día completo extendido'},
+  {name:'Edzná + Campeche (express)', label:'Día completo extendido'},
+  {name:'Edzná + Campeche (con noche)', label:'2 días, 1 noche'},
+  {name:'Valladolid', label:'Día completo'},
+  {name:'Cancún', label:'Día completo extendido'},
+  {name:'Ruta Puuc', label:'Día completo'},
+  {name:'Ruta Cenotes', label:'Día completo'}
 ];
 
 var state = { modo: 'zona', zona: '', destino: '', destinoLibre: '', pasajeros: 1 };
@@ -142,8 +142,8 @@ function render(){
           '<label for="zonaSel">Tu zona o colonia</label>'+
           '<select id="zonaSel" data-bind="zona">'+
             '<option value="">Selecciona tu zona…</option>'+
-            '<optgroup label="Zonas con tarifa confirmada">'+ZONES.filter(function(z){return OFFICIAL.indexOf(z)!==-1;}).map(function(z){return '<option value="'+z.name+'"'+(state.zona===z.name?' selected':'')+'>'+z.name+'</option>';}).join('')+'</optgroup>'+
-            '<optgroup label="Zonas con tarifa estimada">'+ESTIMATED.map(function(z){return '<option value="'+z.name+'"'+(state.zona===z.name?' selected':'')+'>'+z.name+'</option>';}).join('')+'</optgroup>'+
+            '<optgroup label="Zonas frecuentes">'+ZONES.filter(function(z){return OFFICIAL.indexOf(z)!==-1;}).map(function(z){return '<option value="'+z.name+'"'+(state.zona===z.name?' selected':'')+'>'+z.name+'</option>';}).join('')+'</optgroup>'+
+            '<optgroup label="Otras zonas">'+ESTIMATED.map(function(z){return '<option value="'+z.name+'"'+(state.zona===z.name?' selected':'')+'>'+z.name+'</option>';}).join('')+'</optgroup>'+
           '</select>'+
           '<div class="hint">¿No ves tu colonia? Elige "Otro destino" y te cotizamos igual.</div>'
         ):'')+
@@ -168,7 +168,6 @@ function render(){
 
       renderResultado()+
 
-      (state.modo==='zona'?'<p class="footer-note">Los precios son una estimación; pueden ajustarse por casetas de autopista, condiciones del camino o cambios de último momento. Confirmamos el precio final por WhatsApp antes de reservar.</p>':'')+
     '</main>';
 
   document.getElementById('app').innerHTML = html;
@@ -180,7 +179,14 @@ function renderResultado(){
 
   if (state.modo === 'zona' && state.zona){
     var z = ZONES.filter(function(x){ return x.name === state.zona; })[0];
-    if (z){ precio = z.fare; detalle = state.zona + ' ↔ Aeropuerto de Mérida'; waMsg = 'Hola, quiero cotizar un transfer: ' + state.zona + ' ↔ Aeropuerto de Mérida.'; }
+    if (z){
+      waMsg = 'Hola, quiero cotizar un transfer: ' + state.zona + ' ↔ Aeropuerto de Mérida.';
+      return '<div class="result">'+
+        '<div class="label">Te cotizamos este transfer por WhatsApp</div>'+
+        '<div class="sub" style="margin-top:4px;font-size:15px">'+state.zona+' ↔ Aeropuerto de Mérida</div>'+
+        '<a class="wa-btn" href="'+waLink(waMsg)+'" target="_blank" rel="noopener">Pedir cotización por WhatsApp →</a>'+
+      '</div>';
+    }
   }
   if (state.modo === 'destino'){
     if (!state.destino){
@@ -208,7 +214,7 @@ function renderResultado(){
   }
 
   if (precio === null){
-    return '<div class="result"><div class="empty">Completa los datos de arriba para ver tu precio estimado.</div></div>';
+    return '<div class="result"><div class="empty">Completa los datos de arriba para pedir tu cotización.</div></div>';
   }
   return '<div class="result">'+
     '<div class="label">Precio estimado</div>'+
