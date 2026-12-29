@@ -112,7 +112,7 @@ POSTS = [
             "wa": "Hi, I'd like to book an airport transfer with Mayab Private Drivers. My flight is: ",
             "ctaTitle": "Landing in Mérida soon?",
             "ctaText": "Send us your flight number, address and how many people and suitcases are coming. We reply with a flat fare, usually within minutes.",
-            "ctaWa": "Book on WhatsApp", "ctaQuote": "See our fares by neighborhood",
+            "ctaWa": "Book on WhatsApp", "ctaQuote": "Get a quote for your neighborhood",
             "body": [
                 ("p", "Mérida International Airport (MID) sits about 8 km south of the Centro Histórico, a 20 to 30 minute drive. Getting out is easy once you know your options. The detail that surprises most newcomers is that Uber, DiDi and InDrive can't pick you up at the terminal door. Here is how each option works at the end of 2026, written by a local bilingual driver who makes this trip regularly."),
                 ("box", "The short version", [
@@ -156,7 +156,7 @@ POSTS = [
             "wa": "Hola, quiero reservar un transfer del aeropuerto con Mayab Private Drivers. Mi vuelo es: ",
             "ctaTitle": "¿Llegas pronto a Mérida?",
             "ctaText": "Mándanos tu número de vuelo, tu dirección y cuántas personas y maletas vienen. Te respondemos con una tarifa fija, normalmente en minutos.",
-            "ctaWa": "Reservar por WhatsApp", "ctaQuote": "Ver nuestras tarifas por colonia",
+            "ctaWa": "Reservar por WhatsApp", "ctaQuote": "Cotiza desde tu colonia",
             "body": [
                 ("p", "El Aeropuerto Internacional de Mérida (MID) está a unos 8 km al sur del Centro Histórico, a 20 o 30 minutos en coche. Salir es fácil cuando conoces las opciones. El detalle que sorprende a casi todos los recién llegados es que Uber, DiDi e InDrive no pueden recogerte en la puerta de la terminal. Así funciona cada opción a finales de 2026, contado por un chofer bilingüe local que hace este recorrido con frecuencia."),
                 ("box", "En pocas palabras", [
@@ -200,7 +200,7 @@ POSTS = [
             "wa": "Bonjour, je souhaite réserver un transfert depuis l'aéroport avec Mayab Private Drivers. Mon vol : ",
             "ctaTitle": "Vous arrivez bientôt à Mérida ?",
             "ctaText": "Envoyez-nous votre numéro de vol, votre adresse et le nombre de personnes et de valises. Nous vous répondons avec un tarif fixe, en général en quelques minutes.",
-            "ctaWa": "Réserver sur WhatsApp", "ctaQuote": "Voir nos tarifs par quartier",
+            "ctaWa": "Réserver sur WhatsApp", "ctaQuote": "Demandez un devis pour votre quartier",
             "body": [
                 ("p", "L'aéroport international de Mérida (MID) se trouve à environ 8 km au sud du centre historique, à 20 ou 30 minutes en voiture. En sortir est simple quand on connaît les options. Le détail qui surprend la plupart des nouveaux arrivants : Uber, DiDi et InDrive ne peuvent pas vous prendre devant le terminal. Voici comment fonctionne chaque option fin 2026, racontée par un chauffeur bilingue local qui fait ce trajet régulièrement."),
                 ("box", "En bref", [
@@ -244,7 +244,7 @@ POSTS = [
             "wa": "Ciao, vorrei prenotare un transfer dall'aeroporto con Mayab Private Drivers. Il mio volo è: ",
             "ctaTitle": "Arrivi presto a Mérida?",
             "ctaText": "Mandaci il numero del volo, l'indirizzo e quante persone e valigie arrivano. Ti rispondiamo con una tariffa fissa, di solito in pochi minuti.",
-            "ctaWa": "Prenota su WhatsApp", "ctaQuote": "Vedi le nostre tariffe per quartiere",
+            "ctaWa": "Prenota su WhatsApp", "ctaQuote": "Chiedi un preventivo per il tuo quartiere",
             "body": [
                 ("p", "L'aeroporto internazionale di Mérida (MID) si trova a circa 8 km a sud del centro storico, a 20-30 minuti di auto. Uscirne è facile quando conosci le opzioni. Il dettaglio che sorprende quasi tutti i nuovi arrivati: Uber, DiDi e InDrive non possono prenderti davanti al terminal. Ecco come funziona ogni opzione alla fine del 2026, raccontato da un autista bilingue locale che fa questo tragitto spesso."),
                 ("box", "In breve", [
@@ -471,7 +471,7 @@ POSTS = [
             "wa": "Hi, I'm an expat in Mérida (or moving here) and I'd like to ask about a recurring driver with Mayab Private Drivers. I need help with: ",
             "ctaTitle": "Settling in, or hosting visitors?",
             "ctaText": "Tell us what's on your list this week — an appointment, an airport pickup, a day of errands — and we reply with a flat fare, usually within minutes.",
-            "ctaWa": "Ask on WhatsApp", "ctaQuote": "See our fares by neighborhood",
+            "ctaWa": "Ask on WhatsApp", "ctaQuote": "Get a quote for your neighborhood",
             "body": [
                 ("p", "Mayab Private Drivers exists because of a very specific gap. Mérida has one of Mexico's largest foreign communities — a news report by Posta estimated in 2026 that more than 11,000 Americans and Canadians consider Mérida their permanent home, and the number keeps growing. Most of them arrive speaking little or no Spanish, right when they most need to deal with a bank, a government office or a doctor. That gap, not sightseeing, is why this business exists: the driver is also a certified English–Spanish interpreter, and every fare is a flat rate agreed in writing before you get in, in a language you understand."),
                 ("box", "The short version", [
@@ -514,7 +514,7 @@ POSTS = [
             "wa": "Hola, soy expat en Mérida (o me voy a mudar) y quiero preguntar por un chofer recurrente con Mayab Private Drivers. Necesito ayuda con: ",
             "ctaTitle": "¿Instalándote, o recibiendo visitas?",
             "ctaText": "Cuéntanos qué tienes pendiente esta semana — una cita, recoger a alguien en el aeropuerto, un día de trámites — y te respondemos con una tarifa fija, normalmente en minutos.",
-            "ctaWa": "Preguntar por WhatsApp", "ctaQuote": "Ver nuestras tarifas por colonia",
+            "ctaWa": "Preguntar por WhatsApp", "ctaQuote": "Cotiza desde tu colonia",
             "body": [
                 ("p", "Mayab Private Drivers existe por un vacío muy concreto. Mérida tiene una de las comunidades extranjeras más grandes de México — un reportaje de Posta calculó en 2026 que más de 11,000 estadounidenses y canadienses consideran a Mérida su hogar permanente, y la cifra sigue creciendo. La mayoría llega hablando poco o nada de español, justo cuando más lo necesita: en un banco, una oficina de gobierno o con un médico. Ese vacío, no el turismo, es la razón de este negocio: el chofer es también intérprete certificado inglés-español, y cada viaje es una tarifa fija acordada por escrito antes de subir, en un idioma que entiendes."),
                 ("box", "En pocas palabras", [
@@ -557,7 +557,7 @@ POSTS = [
             "wa": "Bonjour, je suis expatrié à Mérida (ou je m'installe bientôt) et je voudrais des informations sur un chauffeur régulier avec Mayab Private Drivers. J'ai besoin d'aide pour : ",
             "ctaTitle": "Installation en cours, ou visite de proches ?",
             "ctaText": "Dites-nous ce que vous avez à faire cette semaine — un rendez-vous, un passager à récupérer à l'aéroport, une journée de démarches — et nous vous répondons avec un tarif fixe, en général en quelques minutes.",
-            "ctaWa": "Demander sur WhatsApp", "ctaQuote": "Voir nos tarifs par quartier",
+            "ctaWa": "Demander sur WhatsApp", "ctaQuote": "Demandez un devis pour votre quartier",
             "body": [
                 ("p", "Mayab Private Drivers existe à cause d'un manque très concret. Mérida a l'une des plus grandes communautés étrangères du Mexique — un article de Posta estimait en 2026 que plus de 11 000 Américains et Canadiens considèrent Mérida comme leur domicile permanent, et le nombre continue de croître. La plupart arrivent en parlant peu ou pas espagnol, précisément quand ils en ont le plus besoin : dans une banque, un bureau administratif ou chez un médecin. Ce manque, pas le tourisme, explique l'existence de cette entreprise : le chauffeur est aussi interprète certifié anglais-espagnol, et chaque course est un tarif fixe convenu par écrit avant de monter, dans une langue que vous comprenez."),
                 ("box", "En bref", [
@@ -600,7 +600,7 @@ POSTS = [
             "wa": "Ciao, sono un expat a Mérida (o sto per trasferirmi) e vorrei informazioni su un autista ricorrente con Mayab Private Drivers. Mi serve aiuto per: ",
             "ctaTitle": "Ti stai sistemando, o ricevi visite?",
             "ctaText": "Dicci cosa hai in programma questa settimana — un appuntamento, un arrivo in aeroporto, una giornata di commissioni — e ti rispondiamo con una tariffa fissa, di solito in pochi minuti.",
-            "ctaWa": "Chiedi su WhatsApp", "ctaQuote": "Vedi le nostre tariffe per quartiere",
+            "ctaWa": "Chiedi su WhatsApp", "ctaQuote": "Chiedi un preventivo per il tuo quartiere",
             "body": [
                 ("p", "Mayab Private Drivers esiste per colmare un vuoto molto concreto. Mérida ha una delle comunità straniere più grandi del Messico — un articolo di Posta ha stimato nel 2026 che più di 11.000 americani e canadesi considerano Mérida la propria casa permanente, e il numero continua a crescere. La maggior parte arriva parlando poco o niente spagnolo, proprio quando ne ha più bisogno: in banca, in un ufficio pubblico o dal medico. Questo vuoto, non il turismo, è il motivo per cui esiste questa attività: l'autista è anche interprete certificato inglese-spagnolo, e ogni corsa ha una tariffa fissa concordata per iscritto prima di salire, in una lingua che capisci."),
                 ("box", "In breve", [
@@ -677,7 +677,7 @@ POSTS = [
             "wa": "Hi, I'd like to book an airport pickup with Mayab Private Drivers. My flight is: ",
             "ctaTitle": "Landing in Mérida soon?",
             "ctaText": "Send us your flight number on WhatsApp. We'll be waiting in arrivals with a sign with your name, and we reply with a flat fare, usually within minutes.",
-            "ctaWa": "Book on WhatsApp", "ctaQuote": "See our fares by neighborhood",
+            "ctaWa": "Book on WhatsApp", "ctaQuote": "Get a quote for your neighborhood",
             "body": [
                 ("p", "Maps, WhatsApp, ride apps, restaurant menus and messages from your driver all need data. Hotels and cafés in Mérida usually have Wi-Fi, but the moment you walk out of the airport you'll want your phone to work. The good news is that you can sort it out from home in a few minutes, before you pack. Here is what works best for visitors from the US and Canada at the end of 2026, and the one rule that changed this year."),
                 ("box", "The short version", [
@@ -721,7 +721,7 @@ POSTS = [
             "wa": "Hola, quiero reservar una recogida en el aeropuerto con Mayab Private Drivers. Mi vuelo es: ",
             "ctaTitle": "¿Llegas pronto a Mérida?",
             "ctaText": "Mándanos tu número de vuelo por WhatsApp. Te esperamos en la sala de llegadas con un letrero con tu nombre, y te respondemos con una tarifa fija, normalmente en minutos.",
-            "ctaWa": "Reservar por WhatsApp", "ctaQuote": "Ver tarifas por colonia",
+            "ctaWa": "Reservar por WhatsApp", "ctaQuote": "Cotiza desde tu colonia",
             "body": [
                 ("p", "Los mapas, WhatsApp, las apps de transporte, los menús de los restaurantes y los mensajes de tu chofer necesitan datos. Los hoteles y cafés de Mérida suelen tener wifi, pero en cuanto sales del aeropuerto quieres que tu celular funcione. La buena noticia es que lo puedes resolver desde casa en unos minutos, antes de hacer la maleta. Esto es lo que mejor funciona para visitantes de Estados Unidos y Canadá a finales de 2026, y la regla que cambió este año."),
                 ("box", "En pocas palabras", [
@@ -765,7 +765,7 @@ POSTS = [
             "wa": "Bonjour, je voudrais réserver un transfert depuis l'aéroport avec Mayab Private Drivers. Mon vol est : ",
             "ctaTitle": "Vous arrivez bientôt à Mérida ?",
             "ctaText": "Envoyez-nous votre numéro de vol sur WhatsApp. Nous vous attendons dans le hall des arrivées avec une pancarte à votre nom, et nous répondons avec un prix fixe, en général en quelques minutes.",
-            "ctaWa": "Réserver sur WhatsApp", "ctaQuote": "Voir nos tarifs par quartier",
+            "ctaWa": "Réserver sur WhatsApp", "ctaQuote": "Demandez un devis pour votre quartier",
             "body": [
                 ("p", "Les cartes, WhatsApp, les applications de VTC, les menus des restaurants et les messages de votre chauffeur ont tous besoin de données. Les hôtels et cafés de Mérida ont souvent le wifi, mais dès la sortie de l'aéroport vous voudrez que votre téléphone fonctionne. Bonne nouvelle : tout se règle depuis chez vous en quelques minutes, avant de faire la valise. Voici ce qui marche le mieux pour les visiteurs venant des États-Unis et du Canada fin 2026, et la règle qui a changé cette année."),
                 ("box", "En bref", [
@@ -809,7 +809,7 @@ POSTS = [
             "wa": "Ciao, vorrei prenotare un transfer dall'aeroporto con Mayab Private Drivers. Il mio volo è: ",
             "ctaTitle": "Arrivi presto a Mérida?",
             "ctaText": "Mandaci il numero del volo su WhatsApp. Ti aspettiamo nella sala arrivi con un cartello con il tuo nome, e rispondiamo con una tariffa fissa, di solito in pochi minuti.",
-            "ctaWa": "Prenota su WhatsApp", "ctaQuote": "Vedi le tariffe per quartiere",
+            "ctaWa": "Prenota su WhatsApp", "ctaQuote": "Chiedi un preventivo per il tuo quartiere",
             "body": [
                 ("p", "Mappe, WhatsApp, app di trasporto, menu dei ristoranti e messaggi dell'autista hanno tutti bisogno di dati. Hotel e caffè di Mérida di solito hanno il wifi, ma appena esci dall'aeroporto vorrai che il telefono funzioni. La buona notizia è che puoi sistemare tutto da casa in pochi minuti, prima di fare la valigia. Ecco cosa funziona meglio per chi arriva da Stati Uniti e Canada alla fine del 2026, e la regola che è cambiata quest'anno."),
                 ("box", "In breve", [
